@@ -2,6 +2,8 @@
 
 A small todo app that looks like a page from a paper notebook. I built it to learn **TypeScript** with **Redux Toolkit**.
 
+**Live demo:** [paper-todo-ashy.vercel.app](https://paper-todo-ashy.vercel.app/)
+
 ![Todo list](src/assets/pages/base.png)
 
 | Edit a task | Confirm before erasing |
@@ -52,8 +54,8 @@ React 19, TypeScript, Redux Toolkit, MUI, React Icons, Vite.
 ## Getting Started
 
 ```bash
-git clone https://github.com/RkyErtm/react-tutorial-explore.git
-cd react-tutorial-explore
+git clone https://github.com/RkyErtm/paper-todo.git
+cd paper-todo
 npm install
 npm run dev
 ```
