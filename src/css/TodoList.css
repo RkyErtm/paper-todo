@@ -1,0 +1,14 @@
+.todo-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.todo-list-empty {
+    height: var(--line-height);
+    margin: 0;
+    line-height: var(--line-height);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--pencil-light);
+}

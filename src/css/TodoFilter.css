@@ -1,0 +1,97 @@
+.todo-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    min-height: var(--line-height);
+    margin-bottom: var(--line-height);
+}
+
+.todo-filter-label {
+    margin-right: 4px;
+    font-family: var(--font-title);
+    font-size: 22px;
+    color: var(--pencil-light);
+}
+
+.todo-filter-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 30px;
+    padding: 0 8px 0 16px;
+    border: 1.5px dashed var(--pencil-light);
+    border-radius: 4px 10px 6px 12px / 10px 5px 12px 6px;
+    background: transparent;
+    font-family: var(--font-title);
+    font-size: 22px;
+    color: var(--pencil-light);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.todo-filter-tab:nth-of-type(1) {
+    transform: rotate(-1.5deg);
+}
+
+.todo-filter-tab:nth-of-type(2) {
+    transform: rotate(1deg);
+}
+
+.todo-filter-tab:nth-of-type(3) {
+    transform: rotate(-0.5deg);
+}
+
+.todo-filter-tab:hover {
+    color: var(--pencil);
+    border-color: var(--pencil);
+    transform: rotate(0deg) translateY(-2px);
+}
+
+.todo-filter-tab-active {
+    border-style: solid;
+    border-color: var(--pencil);
+    background-color: var(--highlight);
+    color: var(--pencil);
+    font-weight: 700;
+    box-shadow: 2px 3px 0 var(--pencil-faint);
+}
+
+.todo-filter-tab-active::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 34px;
+    height: 12px;
+    background-color: var(--tape);
+    transform: translateX(-50%) rotate(-4deg);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+}
+
+.todo-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border: 1px solid currentColor;
+    border-radius: 50% 45% 55% 40% / 55% 50% 45% 50%;
+    font-family: var(--font-hand);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+@media (max-width: 600px) {
+    .todo-filter {
+        gap: 12px;
+    }
+
+    .todo-filter-label {
+        display: none;
+    }
+}

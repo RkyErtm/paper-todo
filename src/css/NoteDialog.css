@@ -1,0 +1,114 @@
+.note-dialog-backdrop.MuiBackdrop-root {
+    background-color: rgba(74, 74, 72, 0.25);
+    backdrop-filter: blur(1.5px);
+}
+
+.MuiDialog-paper.note-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    margin: 24px;
+    padding: 36px 32px 24px;
+    overflow: visible;
+    box-sizing: border-box;
+    background-color: var(--sticky);
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--rule-line) 31px, var(--rule-line) 32px);
+    background-position: 0 20px;
+    border-radius: 2px 4px 3px 12px;
+    box-shadow:
+        0 1px 1px rgba(0, 0, 0, 0.08),
+        6px 12px 24px -8px rgba(0, 0, 0, 0.25);
+    color: var(--pencil);
+    font-family: var(--font-hand);
+    transform: rotate(-1.5deg);
+}
+
+.note-dialog-tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 96px;
+    height: 24px;
+    background-color: var(--tape);
+    transform: translateX(-50%) rotate(3deg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.note-dialog-title {
+    margin: 0 0 8px;
+    font-family: var(--font-title);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--pencil);
+}
+
+.note-dialog-text {
+    margin: 0 0 24px;
+    font-size: 17px;
+    line-height: 32px;
+    color: var(--pencil);
+}
+
+.note-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.note-dialog-button {
+    height: 36px;
+    padding: 0 22px;
+    border: 1.5px solid var(--pencil);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    background: transparent;
+    font-family: var(--font-title);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pencil);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.note-dialog-button:hover,
+.note-dialog-button:focus-visible {
+    background-color: var(--pencil);
+    color: var(--sticky);
+    transform: rotate(-2deg);
+    outline: none;
+}
+
+.note-dialog-actions {
+    gap: 12px;
+}
+
+.note-dialog-quote {
+    display: block;
+    margin-top: 4px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.note-dialog-button-ghost {
+    border-style: dashed;
+    border-color: var(--pencil-light);
+    color: var(--pencil-light);
+}
+
+.note-dialog-button-ghost:hover,
+.note-dialog-button-ghost:focus-visible {
+    border-style: solid;
+    border-color: var(--pencil);
+    background-color: transparent;
+    color: var(--pencil);
+}
+
+.note-dialog-button-danger {
+    border-color: var(--erase);
+    color: var(--erase);
+}
+
+.note-dialog-button-danger:hover,
+.note-dialog-button-danger:focus-visible {
+    background-color: var(--erase);
+    color: var(--sticky);
+}

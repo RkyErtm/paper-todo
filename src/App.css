@@ -1,0 +1,115 @@
+body {
+    padding: 0px;
+    margin: 0px;
+    width: 100%;
+}
+
+.notebook {
+    position: relative;
+    min-height: 100vh;
+    padding-left: 72px;
+    box-sizing: border-box;
+    background-color: var(--paper);
+    background-image:
+        radial-gradient(ellipse 420px 160px at 78% 22%, var(--eraser), transparent 70%),
+        radial-gradient(ellipse 300px 120px at 30% 68%, var(--pencil-faint), transparent 75%),
+        radial-gradient(ellipse 520px 200px at 85% 85%, var(--eraser), transparent 70%),
+        linear-gradient(to right, transparent 71px, var(--margin-line) 71px, var(--margin-line) 73px, transparent 73px),
+        repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line-height) - 1px), var(--rule-line) calc(var(--line-height) - 1px), var(--rule-line) var(--line-height));
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 32px;
+    box-shadow: inset 24px 0 40px -30px rgba(0, 0, 0, 0.18);
+}
+
+.notebook-holes {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.notebook-holes span {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--paper-shade);
+    box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.notebook-page {
+    max-width: 720px;
+    padding: 32px 32px 80px 40px;
+}
+
+.notebook-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    margin-bottom: var(--line-height);
+}
+
+.notebook-date {
+    grid-column: 1 / -1;
+    height: var(--line-height);
+    line-height: var(--line-height);
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--pencil-light);
+}
+
+.notebook-title {
+    margin: 0;
+    height: calc(var(--line-height) * 2);
+    line-height: calc(var(--line-height) * 2);
+    font-family: var(--font-title);
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--pencil);
+    transform: rotate(-1.2deg);
+    transform-origin: left bottom;
+    text-shadow: 0 0 1px rgba(74, 74, 72, 0.35);
+}
+
+.notebook-count {
+    height: var(--line-height);
+    line-height: var(--line-height);
+    padding: 0 12px;
+    font-family: var(--font-title);
+    font-size: 24px;
+    color: var(--pencil-light);
+    border: 1.5px solid var(--pencil-light);
+    border-radius: 50% 45% 55% 40% / 60% 50% 45% 55%;
+    transform: rotate(3deg);
+}
+
+@media (max-width: 600px) {
+    .notebook {
+        padding-left: 48px;
+        background-image:
+            radial-gradient(ellipse 420px 160px at 78% 22%, var(--eraser), transparent 70%),
+            radial-gradient(ellipse 300px 120px at 30% 68%, var(--pencil-faint), transparent 75%),
+            radial-gradient(ellipse 520px 200px at 85% 85%, var(--eraser), transparent 70%),
+            linear-gradient(to right, transparent 47px, var(--margin-line) 47px, var(--margin-line) 49px, transparent 49px),
+            repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line-height) - 1px), var(--rule-line) calc(var(--line-height) - 1px), var(--rule-line) var(--line-height));
+    }
+
+    .notebook-holes {
+        left: 12px;
+    }
+
+    .notebook-holes span {
+        width: 16px;
+        height: 16px;
+    }
+
+    .notebook-page {
+        padding: 24px 16px 64px 20px;
+    }
+
+    .notebook-title {
+        font-size: 48px;
+    }
+}
