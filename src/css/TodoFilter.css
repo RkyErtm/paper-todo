@@ -86,6 +86,32 @@
     line-height: 1;
 }
 
+.todo-clear-all {
+    margin-left: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: var(--pencil-light);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color 0.2s;
+}
+
+.todo-clear-all:hover:not(:disabled),
+.todo-clear-all:focus-visible {
+    color: var(--erase);
+}
+
+.todo-clear-all:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
 @media (max-width: 600px) {
     .todo-filter {
         gap: 12px;

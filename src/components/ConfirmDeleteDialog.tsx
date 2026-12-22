@@ -28,7 +28,7 @@ function ConfirmDeleteDialog({ open, content, onCancel, onConfirm }: ConfirmDele
 
             <h2 id={titleId} className="note-dialog-title">Erase this task?</h2>
             <p id={textId} className="note-dialog-text">
-                This can't be undone.
+                You can undo it right after.
                 <span className="note-dialog-quote">"{content}"</span>
             </p>
 

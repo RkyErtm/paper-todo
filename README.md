@@ -16,6 +16,9 @@ A small todo app that looks like a page from a paper notebook. I built it to lea
 - Filter by **All / Active / Done**
 - Completed tasks move to the bottom of the list
 - Tasks are saved in `localStorage`
+- **Erase all** button with a sticky-note confirmation
+- **Weekly planner**: give a task a day, see the week (Mon–Sun) with dates, click a day to filter the list
+- **Pomodoro timer** per task: 25 min focus / 5 min break with a cute alarm clock, ringing alarm and a count of finished sessions
 - Sticky-note dialogs for an empty task and for erasing
 
 ## What I Learned

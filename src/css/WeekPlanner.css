@@ -1,0 +1,170 @@
+.week-planner {
+    margin-bottom: var(--line-height);
+}
+
+.week-planner-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--line-height);
+}
+
+.week-planner-title {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: var(--line-height);
+    color: var(--pencil);
+}
+
+.week-planner-nav {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1.5px solid var(--pencil-light);
+    border-radius: 50% 45% 55% 40% / 55% 50% 45% 50%;
+    background: transparent;
+    font-family: var(--font-title);
+    font-size: 22px;
+    line-height: 1;
+    color: var(--pencil-light);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.week-planner-nav:hover {
+    color: var(--pencil);
+    border-color: var(--pencil);
+    transform: rotate(-6deg);
+}
+
+.week-planner-today {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: var(--pencil-light);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.week-planner-today:hover {
+    color: var(--pencil);
+}
+
+.week-planner-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.week-day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: calc(var(--line-height) * 4);
+    padding: 8px 8px 6px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1.5px dashed var(--pencil-light);
+    border-radius: 4px 10px 6px 12px / 10px 5px 12px 6px;
+    background: transparent;
+    font-family: var(--font-hand);
+    text-align: left;
+    color: var(--pencil);
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.week-day:nth-child(odd) {
+    transform: rotate(-0.6deg);
+}
+
+.week-day:nth-child(even) {
+    transform: rotate(0.5deg);
+}
+
+.week-day:hover {
+    border-color: var(--pencil);
+    transform: rotate(0deg) translateY(-2px);
+}
+
+.week-day-today {
+    background-color: var(--highlight);
+}
+
+.week-day-selected {
+    border-style: solid;
+    border-color: var(--pencil);
+    box-shadow: 2px 3px 0 var(--pencil-faint);
+}
+
+.week-day-selected::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 30px;
+    height: 11px;
+    background-color: var(--tape);
+    transform: translateX(-50%) rotate(-4deg);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+}
+
+.week-day-name {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 18px;
+    color: var(--pencil-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.week-day-number {
+    font-family: var(--font-title);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 32px;
+}
+
+.week-day-tasks {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.week-day-task {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.week-day-task-done {
+    color: var(--pencil-light);
+    text-decoration: line-through;
+}
+
+.week-day-more {
+    font-family: var(--font-title);
+    font-size: 16px;
+    line-height: 18px;
+    color: var(--pencil-light);
+}
+
+@media (max-width: 600px) {
+    .week-planner-grid {
+        grid-template-columns: repeat(7, 84px);
+        overflow-x: auto;
+        padding: 8px 4px 8px 0;
+    }
+}

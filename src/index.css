@@ -13,6 +13,12 @@
     --tape: rgba(214, 205, 180, 0.75);
     --sticky: #fdf3b5;
     --erase: #b5483f;
+    --clock-focus: #f09a8c;
+    --clock-focus-deep: #cf6252;
+    --clock-break: #8fcaae;
+    --clock-break-deep: #4f9c7b;
+    --clock-bell: #f6cf68;
+    --clock-face: #fffaf0;
     --font-hand: 'Kalam', cursive;
     --font-title: 'Caveat', cursive;
     --line-height: 40px;

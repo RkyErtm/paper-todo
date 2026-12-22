@@ -4,17 +4,20 @@ import type { TodoType } from '../types/Types';
 import { removeTodoById, toggleTodo, updateTodo } from '../redux/todoSlice';
 import { useState } from 'react';
 import { GiCheckMark } from "react-icons/gi";
-import { TfiClose } from 'react-icons/tfi';
+import { TfiAlarmClock, TfiClose } from 'react-icons/tfi';
 import ConfirmDeleteDialog from './ConfirmDeleteDialog';
+import { formatDayChip } from '../utils/date';
 
 interface TodoItemProps {
     todo: TodoType;
+    onStartTimer: (id: string) => void;
 }
 
-function TodoItem({ todo }: TodoItemProps) {
-    const { id, content, done } = todo;
+function TodoItem({ todo, onStartTimer }: TodoItemProps) {
+    const { id, content, done, date, pomodoros } = todo;
     const [isEdit, setIsEdit] = useState<boolean>(false);
     const [editedContent, setEditedContent] = useState<string>(content);
+    const [editedDate, setEditedDate] = useState<string>(date ?? '');
     const [isConfirmOpen, setIsConfirmOpen] = useState<boolean>(false);
     const dispatch = useAppDispatch();
 
@@ -25,12 +28,13 @@ function TodoItem({ todo }: TodoItemProps) {
 
     const saveEdit = () => {
         if (editedContent.trim().length === 0) return;
-        dispatch(updateTodo({ id, content: editedContent }));
+        dispatch(updateTodo({ id, content: editedContent, date: editedDate }));
         setIsEdit(false);
     }
 
     const cancelEdit = () => {
         setEditedContent(content);
+        setEditedDate(date ?? '');
         setIsEdit(false);
     }
     return (
@@ -54,6 +58,25 @@ function TodoItem({ todo }: TodoItemProps) {
                 <span className="todo-text">{content}</span>
             )}
 
+            {isEdit ? (
+                <input
+                    type="date"
+                    className="todo-date-input"
+                    value={editedDate}
+                    onChange={(e) => setEditedDate(e.target.value)}
+                    aria-label="Day of the task"
+                />
+            ) : (
+                <>
+                    {date && <span className="todo-day">{formatDayChip(date)}</span>}
+                    {pomodoros ? (
+                        <span className="todo-sessions" title={`${pomodoros} focus ${pomodoros === 1 ? 'session' : 'sessions'}`}>
+                            <TfiAlarmClock aria-hidden="true" /> {pomodoros}
+                        </span>
+                    ) : null}
+                </>
+            )}
+
             <div className="todo-actions">
                 {
                     isEdit ?
@@ -65,7 +88,10 @@ function TodoItem({ todo }: TodoItemProps) {
                                 onClick={() => cancelEdit()}>
                                 <TfiClose />
                             </button>
-                        </>) : (<button className="todo-action" onClick={() => setIsEdit(true)}>edit</button>)
+                        </>) : (<>
+                            {!done && <button className="todo-action todo-action-focus" onClick={() => onStartTimer(id)}>focus</button>}
+                            <button className="todo-action" onClick={() => setIsEdit(true)}>edit</button>
+                        </>)
 
                 }
 

@@ -45,6 +45,29 @@
     text-decoration-color: var(--pencil);
 }
 
+.todo-day {
+    flex-shrink: 0;
+    padding: 0 8px;
+    border: 1px dashed var(--pencil-light);
+    border-radius: 50% 45% 55% 40% / 60% 50% 45% 55%;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--pencil-light);
+}
+
+.todo-sessions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--clock-focus-deep);
+}
+
+.todo-action-focus:hover {
+    color: var(--clock-focus-deep);
+}
+
 .todo-actions {
     display: flex;
     gap: 14px;

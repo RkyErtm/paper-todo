@@ -1,0 +1,341 @@
+.pomodoro {
+    --clock-main: var(--clock-focus);
+    --clock-deep: var(--clock-focus-deep);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 0 0 var(--line-height);
+    padding: 28px 28px 20px 20px;
+    box-sizing: border-box;
+    background-color: var(--sticky);
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--rule-line) 31px, var(--rule-line) 32px);
+    background-position: 0 20px;
+    border-radius: 2px 4px 3px 12px;
+    box-shadow:
+        0 1px 1px rgba(0, 0, 0, 0.08),
+        6px 12px 24px -8px rgba(0, 0, 0, 0.25);
+    transform: rotate(0.6deg);
+}
+
+.pomodoro-break {
+    --clock-main: var(--clock-break);
+    --clock-deep: var(--clock-break-deep);
+}
+
+.pomodoro-tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 96px;
+    height: 24px;
+    background-color: var(--tape);
+    transform: translateX(-50%) rotate(-3deg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.pomodoro-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    padding: 4px;
+    border: none;
+    background: none;
+    font-size: 14px;
+    color: var(--pencil-light);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.pomodoro-close:hover {
+    color: var(--margin-line);
+}
+
+/* The clock */
+.pomodoro-clock {
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+    overflow: visible;
+}
+
+.pomodoro-body {
+    fill: var(--clock-main);
+    stroke: var(--clock-deep);
+    stroke-width: 4;
+    transition: fill 0.3s;
+}
+
+.pomodoro-face {
+    fill: var(--clock-face);
+}
+
+.pomodoro-bell {
+    fill: var(--clock-bell);
+    stroke: var(--clock-deep);
+    stroke-width: 4;
+}
+
+.pomodoro-bell-shine {
+    fill: #fff;
+    opacity: 0.7;
+}
+
+.pomodoro-hammer {
+    fill: var(--clock-deep);
+}
+
+.pomodoro-leg {
+    fill: none;
+    stroke: var(--clock-deep);
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+.pomodoro-ring-track {
+    fill: none;
+    stroke: var(--pencil-faint);
+    stroke-width: 7;
+}
+
+.pomodoro-ring {
+    fill: none;
+    stroke: var(--clock-main);
+    stroke-width: 7;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.25s linear, stroke 0.3s;
+}
+
+.pomodoro-eyes ellipse {
+    fill: var(--pencil);
+    transition: ry 0.2s;
+}
+
+.pomodoro-cheek {
+    fill: var(--clock-focus);
+    opacity: 0.55;
+}
+
+.pomodoro-smile {
+    fill: none;
+    stroke: var(--pencil);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pomodoro-ringing .pomodoro-smile {
+    fill: var(--clock-focus-deep);
+}
+
+.pomodoro-hand {
+    stroke: var(--clock-deep);
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: transform 0.25s linear;
+}
+
+.pomodoro-pin {
+    fill: var(--clock-deep);
+}
+
+/* Alarm: the whole clock shakes and the bells jingle */
+.pomodoro-ringing .pomodoro-clock {
+    animation: pomodoro-shake 0.5s ease-in-out infinite;
+    transform-origin: 50% 90%;
+}
+
+.pomodoro-ringing .pomodoro-bell {
+    animation: pomodoro-jingle 0.25s ease-in-out infinite alternate;
+}
+
+.pomodoro-bell {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes pomodoro-shake {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+@keyframes pomodoro-jingle {
+    from { transform: translateY(-3px) scale(1.06); }
+    to { transform: translateY(2px) scale(0.96); }
+}
+
+/* Text and buttons */
+.pomodoro-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    flex: 1;
+}
+
+.pomodoro-mode {
+    font-family: var(--font-title);
+    font-size: 22px;
+    line-height: 28px;
+    color: var(--clock-deep);
+}
+
+.pomodoro-time {
+    font-family: var(--font-title);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 64px;
+    color: var(--pencil);
+    font-variant-numeric: tabular-nums;
+}
+
+.pomodoro-task {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 17px;
+    line-height: 32px;
+}
+
+.pomodoro-sessions {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 20px;
+    color: var(--pencil-light);
+}
+
+.pomodoro-controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.pomodoro-button {
+    height: 36px;
+    padding: 0 20px;
+    border: 1.5px solid var(--pencil);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    background: transparent;
+    font-family: var(--font-title);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pencil);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.pomodoro-button:hover,
+.pomodoro-button:focus-visible {
+    background-color: var(--pencil);
+    color: var(--sticky);
+    transform: rotate(-2deg);
+    outline: none;
+}
+
+.pomodoro-button-main {
+    border-color: var(--clock-deep);
+    background-color: var(--clock-main);
+}
+
+.pomodoro-button-main:hover,
+.pomodoro-button-main:focus-visible {
+    background-color: var(--clock-deep);
+    color: #fff;
+}
+
+.pomodoro-modes {
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.pomodoro-mode-group {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.pomodoro-minutes {
+    width: 48px;
+    height: 26px;
+    padding: 0 2px;
+    box-sizing: border-box;
+    border: none;
+    border-bottom: 1.5px dashed var(--pencil-light);
+    outline: none;
+    background: transparent;
+    font-family: var(--font-hand);
+    font-size: 16px;
+    text-align: center;
+    color: var(--pencil);
+    appearance: textfield;
+    -moz-appearance: textfield;
+    transition: border-color 0.2s;
+}
+
+.pomodoro-minutes::-webkit-outer-spin-button,
+.pomodoro-minutes::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.pomodoro-minutes:focus {
+    border-bottom-style: solid;
+    border-color: var(--clock-deep);
+}
+
+.pomodoro-minutes:disabled {
+    opacity: 0.5;
+}
+
+.pomodoro-minutes-unit {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--pencil-light);
+}
+
+.pomodoro-mode-tab {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--font-title);
+    font-size: 19px;
+    color: var(--pencil-light);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.pomodoro-mode-tab:hover {
+    color: var(--pencil);
+}
+
+.pomodoro-mode-tab-active {
+    color: var(--pencil);
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--clock-deep);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .pomodoro {
+        flex-direction: column;
+        align-items: center;
+        padding: 28px 16px 20px;
+        gap: 8px;
+    }
+
+    .pomodoro-info {
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pomodoro-ringing .pomodoro-clock,
+    .pomodoro-ringing .pomodoro-bell {
+        animation: none;
+    }
+}

@@ -38,6 +38,27 @@
     border-color: var(--pencil);
 }
 
+.todo-date-input {
+    flex-shrink: 0;
+    height: 30px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border: 1.5px dashed var(--pencil-light);
+    border-radius: 4px 10px 6px 12px / 10px 5px 12px 6px;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-hand);
+    font-size: 14px;
+    color: var(--pencil-light);
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.todo-date-input:hover,
+.todo-date-input:focus {
+    border-color: var(--pencil);
+    color: var(--pencil);
+}
+
 .todo-create-button {
     height: 34px;
     padding: 0 18px;
@@ -52,7 +73,77 @@
     transition: background-color 0.2s, color 0.2s;
 }
 
-.todo-create-button:hover {
+.todo-create-button:hover:not(:disabled) {
     background-color: var(--pencil);
     color: var(--paper);
+}
+
+.todo-create-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.todo-bulk-toggle {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: var(--pencil-light);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color 0.2s;
+}
+
+.todo-bulk-toggle:hover,
+.todo-bulk-toggle[aria-expanded="true"] {
+    color: var(--pencil);
+}
+
+.bulk-create {
+    margin: calc(var(--line-height) * -0.5) 0 var(--line-height) 36px;
+}
+
+.bulk-create-input {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    border: 1.5px dashed var(--pencil-light);
+    border-radius: 4px 10px 6px 12px / 10px 5px 12px 6px;
+    outline: none;
+    resize: vertical;
+    background-color: rgba(255, 236, 140, 0.25);
+    font-family: var(--font-hand);
+    font-size: 18px;
+    line-height: var(--line-height);
+    color: var(--pencil);
+}
+
+.bulk-create-input:focus {
+    border-style: solid;
+    border-color: var(--pencil);
+}
+
+.bulk-create-input::placeholder {
+    color: var(--pencil-light);
+    opacity: 0.7;
+}
+
+.bulk-create-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.bulk-create-count {
+    margin-right: auto;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--pencil-light);
 }
